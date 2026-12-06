@@ -1,0 +1,48 @@
+# Disable directory listing and content negotiation
+Options -Indexes -MultiViews
+
+# Protect .htaccess and hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# ------------------------------------------------------------------------------
+# 1. DISABLE ALL PHP & SCRIPT EXECUTION
+# ------------------------------------------------------------------------------
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# Hard block on dynamic scripts, executables, configs, and logs
+<FilesMatch "\.(php|php[0-9]|phtml|phar|pl|py|jsp|asp|aspx|sh|cgi|exe|bat|cmd|dll|bin|sql|log|ini|env|bak|swp)$">
+    Require all denied
+</FilesMatch>
+
+# Block double-extension tricks (e.g., shell.php.jpg or demo.mp4.php)
+<FilesMatch "\.(php|php[0-9]|phtml|phar|pl|py|jsp|asp|aspx|sh|cgi)\.">
+    Require all denied
+</FilesMatch>
+
+# ------------------------------------------------------------------------------
+# 2. ALLOW ONLY SAFE STATIC ASSETS
+# ------------------------------------------------------------------------------
+<FilesMatch ".*">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|gif|webp|svg|ico|mp4|webm|mov|css|js|woff|woff2|ttf|eot)$">
+    Require all granted
+</FilesMatch>
+
+# ------------------------------------------------------------------------------
+# 3. PREVENT MIME SNIFFING
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

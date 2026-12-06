@@ -1,0 +1,90 @@
+# ==============================================================================
+# 1. SECURITY HEADERS & CONTENT SECURITY POLICY
+# ==============================================================================
+<IfModule mod_headers.c>
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # CSP: Self-hosted assets, inline styles/scripts, Bootstrap CDN, and Google Fonts
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self';"
+
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>
+
+# Disable Directory Browsing and Multiviews
+Options -Indexes -MultiViews
+
+# ==============================================================================
+# 2. FILE ACCESS RESTRICTIONS & EXECUTION BLOCKERS
+# ==============================================================================
+
+# Protect hidden/system files (.htaccess, .env, .git, etc.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block non-PHP server-side scripts and raw binary executables
+<FilesMatch "\.(pl|py|jsp|asp|aspx|sh|cgi|exe|bat|cmd|dll|bin)$">
+    Require all denied
+</FilesMatch>
+
+# Block double-extension tricks ending in common media/doc extensions (e.g., shell.php.jpg)
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phar)\.(jpg|jpeg|png|gif|webp|mp4|pdf|doc|docx)$">
+    Require all denied
+</FilesMatch>
+
+# Prevent web access to sensitive backup, database, and log files
+<FilesMatch "\.(log|sql|bak|config|env|ini|inc|swp)$">
+    Require all denied
+</FilesMatch>
+
+# Explicitly block access to download logs
+<Files "downloads.log">
+    Require all denied
+</Files>
+
+# ==============================================================================
+# 3. CUSTOM ERROR HANDLING & REDIRECTION
+# ==============================================================================
+
+ErrorDocument 404 /<?php
+http_response_code(404);
+echo '<h1>404 - Page Not Found</h1>';
+
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Pass through existing files and directories
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Avoid looping if already requesting or rewriting to 404.php
+    RewriteCond %{REQUEST_URI} ^/404\.php$ [OR]
+    RewriteCond %{ENV:REDIRECT_STATUS} =404
+    RewriteRule ^ - [L]
+
+    # Route missing paths to 404.php
+    RewriteRule ^ 404.php [L]
+</IfModule>
+
+# ==============================================================================
+# 4. BROWSER CACHING FOR PERFORMANCE
+# ==============================================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 1 month"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

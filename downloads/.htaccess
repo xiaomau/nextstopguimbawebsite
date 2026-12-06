@@ -1,0 +1,54 @@
+# Disable directory listing and content negotiation
+Options -Indexes -MultiViews
+
+# Protect hidden files (.htaccess, etc.) and sensitive logs/readmes
+<FilesMatch "^(\.|downloads\.log$|README\.txt$)">
+    Require all denied
+</FilesMatch>
+
+# ------------------------------------------------------------------------------
+# 1. DISABLE PHP & SCRIPT EXECUTION
+# ------------------------------------------------------------------------------
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# Block all dangerous script/executable extensions and double extensions
+<FilesMatch "\.(php|php[0-9]|phtml|phar|pl|py|jsp|asp|aspx|sh|cgi|exe|bat|cmd|log|sql|ini|env|bak)(\.|$)">
+    Require all denied
+</FilesMatch>
+
+# Allow count.php only if it must be directly reachable
+<Files "count.php">
+    Require all granted
+</Files>
+
+# ------------------------------------------------------------------------------
+# 2. DEFAULT DENY, THEN ALLOW ONLY APPROVED DOWNLOAD ARTIFACT
+# ------------------------------------------------------------------------------
+<FilesMatch ".*">
+    Require all denied
+</FilesMatch>
+
+# Keep count.php allowed if needed (remove this block if count.php is only called internally by PHP)
+<Files "count.php">
+    Require all granted
+</Files>
+
+# Allow ONLY your official release APK (remove this if download.php streams it instead)
+<FilesMatch "^nextstopguimba\.apk$">
+    Require all granted
+</FilesMatch>
+
+# ------------------------------------------------------------------------------
+# 3. PREVENT MIME SNIFFING
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
