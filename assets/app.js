@@ -301,7 +301,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const hintPill = document.createElement('span');
         hintPill.className = 'nsg-swipe-hint';
-        hintPill.textContent = 'Swipe or Tap to Read →';
+        hintPill.textContent = 'Tap to Read';
         splitPhotoTrigger.appendChild(hintPill);
 
         let stepIdx = 0;

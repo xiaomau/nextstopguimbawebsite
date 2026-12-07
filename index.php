@@ -133,8 +133,16 @@ $siteDescription = "Download our application now!\nView the scenes and explore t
             <div class="d-flex align-items-center justify-content-between mt-3 px-1">
               <div class="d-flex gap-2" id="nsgSplitDots" role="tablist" aria-label="History topics"></div>
               <div class="d-flex gap-2">
-                <button type="button" id="nsgSplitPrev" class="nsg-mini-nav-btn" aria-label="Previous history topic">⮨</button>
-                <button type="button" id="nsgSplitNext" class="nsg-mini-nav-btn" aria-label="Next history topic">⮩</button>
+                <button type="button" id="nsgSplitPrev" class="nsg-mini-nav-btn" aria-label="Previous history topic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button type="button" id="nsgSplitNext" class="nsg-mini-nav-btn" aria-label="Next history topic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
               </div>
             </div>
           </div>
@@ -168,7 +176,13 @@ $siteDescription = "Download our application now!\nView the scenes and explore t
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-              <a id="nsgSplitReadMore" href="index.php?page=olshco" class="btn btn-download-apk px-4">Read Full History ⮚</a>
+              <a id="nsgSplitReadMore" href="index.php?page=olshco" class="btn btn-download-apk d-inline-flex align-items-center gap-2 px-4">
+                <span>Read Full History</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
               <a href="index.php?page=barangays" class="btn nsg-btn-ghost px-3">Browse 64 Barangays</a>
             </div>
           </div>
@@ -194,7 +208,12 @@ $siteDescription = "Download our application now!\nView the scenes and explore t
                 <p class="nsg-pair-copy mb-0">Visitors and newcomers often don't know where scenic lakes, landmarks, or local spots are located.</p>
               </div>
             </div>
-            <span class="nsg-pair-arrow d-none d-md-flex" aria-hidden="true">➺</span>
+            <span class="nsg-pair-arrow d-none d-md-flex" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
             <div class="col-md-6">
               <div class="nsg-pair-right h-100">
                 <div class="nsg-pair-tag nsg-tag-accent">WITH THE APP</div>
@@ -212,7 +231,12 @@ $siteDescription = "Download our application now!\nView the scenes and explore t
                 <p class="nsg-pair-copy mb-0">Documented histories of Guimba, OLSHCO, the church, plaza, and all 64 barangays are spread out.</p>
               </div>
             </div>
-            <span class="nsg-pair-arrow d-none d-md-flex" aria-hidden="true">➺</span>
+            <span class="nsg-pair-arrow d-none d-md-flex" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
             <div class="col-md-6">
               <div class="nsg-pair-right h-100">
                 <div class="nsg-pair-tag nsg-tag-accent">WITH THE WEB PORTAL</div>
@@ -560,7 +584,12 @@ $siteDescription = "Download our application now!\nView the scenes and explore t
                 <input type="hidden" id="router-page-type" value="<?= htmlspecialchars($currentPage, ENT_QUOTES, 'UTF-8') ?>">
                 
                 <nav class="nsg-subnav-tabs" aria-label="History archive sections">
-                  <a href="index.php" class="nsg-subnav-btn">↫ Home</a>
+                  <a href="index.php" class="nsg-subnav-btn d-inline-flex align-items-center gap-1">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Home</span>
+                  </a>
                   <a href="index.php?page=olshco" class="nsg-subnav-btn <?= $currentPage === 'olshco' ? 'is-active' : '' ?>">OLSHCO</a>
                   <a href="index.php?page=church" class="nsg-subnav-btn <?= $currentPage === 'church' ? 'is-active' : '' ?>">Parish Church</a>
                   <a href="index.php?page=plaza" class="nsg-subnav-btn <?= $currentPage === 'plaza' ? 'is-active' : '' ?>">Plaza</a>
