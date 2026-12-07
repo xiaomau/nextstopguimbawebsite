@@ -416,7 +416,7 @@ $siteDescription = "Download our application now!\nView the scenes and explore t
               <span class="nsg-section-badge mb-2">Android Release</span>
               <h2 class="section-title mb-2">Ready to Explore Guimba?</h2>
               <p class="text-muted mb-3">Download the official Android APK to unlock offline-ready spot guides, interactive maps, and community reviews.</p>
-              <a href="../nextstopguimbawebsite/download.php" class="btn btn-download-apk px-4 py-2">Download APK Now</a>
+              <a href="/download.php" class="btn btn-download-apk px-4 py-2">Download APK Now</a>
             </div>
             <div class="col-md-5">
               <div class="download-badge-card mx-auto text-center">
